@@ -432,3 +432,14 @@ h2 .title-en { display: block; margin-bottom: .3em; font-family: var(--latin); f
   .header.scrolled { box-shadow: 0 12px 0 0 var(--paper); }
   .js-fit { object-fit: cover; }
 }
+
+/* v3.2 모바일: 섹션 사진은 자르지 않고 원본 비율 그대로 (첫 화면 사진·띠 사진 제외) */
+@media (max-width: 850px) {
+  main section:not(.hero) .photo,
+  main section:not(.hero) .photo:nth-child(n),
+  #wine .wine-photos .photo,
+  figure.menu-photo, .coffee-photo, .story-photo, .visit-photo {
+    aspect-ratio: auto !important; height: auto !important; max-height: none !important; width: 100% !important; margin: 0;
+  }
+  main section:not(.hero) .photo img { height: auto !important; object-fit: initial; }
+}

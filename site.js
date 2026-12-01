@@ -45,7 +45,7 @@ const setHead = () => document.documentElement.style.setProperty('--head', Math.
 setHead();
 window.addEventListener('resize', setHead, { passive: true });
 
-// 모바일: 메뉴로 이동했을 때 섹션의 첫 사진이 한 화면 안에 들어오도록 높이를 자동 계산
+// (v11 중지) 사진을 잘라 맞추지 않고 원본 비율 유지 — fitFirstPhotos는 호출하지 않음
 const fitFirstPhotos = () => {
   const isMobile = matchMedia('(max-width: 850px)').matches;
   const head = Math.floor(header.getBoundingClientRect().height);
@@ -69,7 +69,7 @@ const fitFirstPhotos = () => {
   });
 };
 let fitTimer;
-const scheduleFit = () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => { setHead(); fitFirstPhotos(); }, 120); };
+const scheduleFit = () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => { setHead(); }, 120); };
 window.addEventListener('load', scheduleFit);
 window.addEventListener('resize', scheduleFit, { passive: true });
 if (document.fonts) document.fonts.ready.then(scheduleFit);
