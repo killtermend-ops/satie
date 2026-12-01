@@ -443,3 +443,5 @@ h2 .title-en { display: block; margin-bottom: .3em; font-family: var(--latin); f
   }
   main section:not(.hero) .photo img { height: auto !important; object-fit: initial; }
 }
+/* 좌석 수 괄호: 본문보다 작게, 줄바꿈 때 숫자와 단위가 떨어지지 않게 */
+.seat-count { font-size: .8em; white-space: nowrap; opacity: .72; }
