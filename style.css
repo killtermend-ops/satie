@@ -467,3 +467,9 @@ h2 .title-en { display: block; margin-bottom: .3em; font-family: var(--latin); f
   .space-photo:nth-child(n) { grid-column: auto; grid-row: auto; margin: 0; }
   .space-photo:nth-child(1) { grid-column: 1 / -1; }
 }
+/* 모바일 MENU 제목 한 줄: ALL DAY BISTRO, 아침부터 밤까지 */
+@media (max-width: 850px) {
+  #menu h2 .title-en { display: inline; margin: 0; font-size: .74em; letter-spacing: .04em; }
+  #menu h2 .title-en::after { content: ", "; }
+  #menu h2 { white-space: nowrap; }
+}
