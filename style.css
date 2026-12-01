@@ -353,3 +353,24 @@ h2.editorial { font-size: clamp(30px, 3.1vw, 46px); line-height: 1.22; }
   /* 메뉴·와인 첫 사진도 첫 화면 안에 */
   figure.menu-photo, .wine-photos .photo { aspect-ratio: auto; height: clamp(340px, calc(100svh - var(--head) - var(--section) - 240px), 620px); }
 }
+
+/* v2.0 COFFEE 섹션(DAY 시간표 대체), 와인 사진 한 장 통째로, 소제목 축소 */
+h3 { font-size: clamp(22px, 1.9vw, 30px); }
+.coffee { background: #fff; }
+.coffee .prose p + p { margin-top: 1em; }
+.coffee-grid { display: grid; gap: clamp(28px, 4vw, 56px); }
+.coffee-photo { aspect-ratio: 3 / 2; }
+.coffee-list .menu-subgroup + .menu-subgroup { margin-top: 36px; }
+@media (min-width: 851px) {
+  .coffee .section-intro { align-items: start; }
+  .coffee-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); align-items: start; }
+  .coffee-photo { grid-column: 1 / 7; aspect-ratio: auto; height: clamp(320px, calc(100svh - var(--head) - var(--section) - 300px), 520px); position: sticky; top: calc(var(--head) + 24px); }
+  .coffee-list { grid-column: 7 / 13; }
+  /* 와인: 병 사진 한 장을 자르지 않고 화면 안에 통째로, 목록을 내리는 동안 고정 */
+  #wine .wine-photos { display: block; position: sticky; top: calc(var(--head) + 24px); align-self: start; }
+  #wine .wine-photos .photo { aspect-ratio: 3 / 4; height: auto; max-height: calc(100svh - var(--head) - 48px); width: auto; max-width: 100%; }
+  #wine .wine-photos .photo img { object-fit: contain; }
+}
+@media (min-width: 851px) {
+  #wine .wine-photos .photo { max-height: calc(100svh - var(--head) - var(--section) - 160px); min-height: 360px; }
+}
