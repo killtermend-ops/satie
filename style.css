@@ -393,3 +393,5 @@ h2 .title-en { display: block; margin-bottom: .3em; font-family: var(--latin); f
   #wine .wine-photos .photo { min-height: 240px; max-height: calc(100svh - var(--head) - 2 * var(--section) - 120px); }
   .story-photo, .visit-photo { height: clamp(260px, calc(100svh - var(--head) - 2 * var(--section)), 720px); }
 }
+/* v2.2 첫 화면 제목 축소: 1440px 기준 104px → 약 60px */
+.hero-copy h1.label { font-size: clamp(2rem, 4.2vw, 4.4rem); }
