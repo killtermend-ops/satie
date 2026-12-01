@@ -39,3 +39,8 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   }, { rootMargin: '0px 0px -36px' });
   document.querySelectorAll('.reveal').forEach(section => observer.observe(section));
 }
+
+// 머리글 실제 높이를 CSS 변수로: 메뉴 이동 시 앞 섹션이 비치지 않게
+const setHead = () => document.documentElement.style.setProperty('--head', Math.floor(header.getBoundingClientRect().height) + 'px');
+setHead();
+window.addEventListener('resize', setHead, { passive: true });
