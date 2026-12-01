@@ -398,3 +398,4 @@ h2 .title-en { display: block; margin-bottom: .3em; font-family: var(--latin); f
 /* v2.3 FAQ를 눌렀을 때 아래 푸터가 같은 화면에 보이지 않게, 푸터 로고 축소 */
 #faq { min-height: calc(100svh - var(--head)); box-sizing: border-box; }
 .footer-logo { max-width: min(420px, 70%); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
