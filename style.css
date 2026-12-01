@@ -399,3 +399,5 @@ h2 .title-en { display: block; margin-bottom: .3em; font-family: var(--latin); f
 #faq { min-height: calc(100svh - var(--head)); box-sizing: border-box; }
 .footer-logo { max-width: min(420px, 70%); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* 일본어 제목이 단어 중간에서 끊기지 않게 */
+:lang(ja) h1, :lang(ja) h2, :lang(ja) h3 { word-break: auto-phrase; }
