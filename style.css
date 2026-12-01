@@ -377,3 +377,19 @@ h3 { font-size: clamp(22px, 1.9vw, 30px); }
 /* MENU 제목 위 영문 한 줄 */
 h2 .title-en { display: block; margin-bottom: .3em; font-family: var(--latin); font-size: .62em; letter-spacing: .08em; text-transform: uppercase; }
 @media (min-width: 851px) { #wine .section-intro > :only-child { grid-column: 1 / 13; } }
+
+/* v2.1 SPACE도 다른 섹션과 같은 위치에서 시작, 첫 줄 사진만 첫 화면에, 아래 세 장은 스크롤로 */
+#space { padding-top: var(--section); }
+@media (min-width: 851px) {
+  #space .section-intro { align-items: start; }
+  .space-photo:nth-child(1), .space-photo:nth-child(2) { height: clamp(280px, calc(100svh - var(--head) - 2 * var(--section) - 150px), 560px); }
+}
+@media (min-width: 851px) {
+  /* 모든 섹션 라벨이 같은 높이에서 시작하도록 위쪽 정렬 */
+  .section-intro, #space .section-intro, #wine .section-intro { align-items: start; }
+  /* 작은 화면 높이에서도 첫 사진이 화면 안에 들어오게 최소 높이 완화 */
+  .coffee-photo { height: clamp(220px, calc(100svh - var(--head) - 2 * var(--section) - 170px), 520px); }
+  figure.menu-photo { height: clamp(240px, calc(100svh - var(--head) - 2 * var(--section) - 110px), 620px); }
+  #wine .wine-photos .photo { min-height: 240px; max-height: calc(100svh - var(--head) - 2 * var(--section) - 120px); }
+  .story-photo, .visit-photo { height: clamp(260px, calc(100svh - var(--head) - 2 * var(--section)), 720px); }
+}
