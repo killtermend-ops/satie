@@ -44,3 +44,32 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
 const setHead = () => document.documentElement.style.setProperty('--head', Math.floor(header.getBoundingClientRect().height) + 'px');
 setHead();
 window.addEventListener('resize', setHead, { passive: true });
+
+// 모바일: 메뉴로 이동했을 때 섹션의 첫 사진이 한 화면 안에 들어오도록 높이를 자동 계산
+const fitFirstPhotos = () => {
+  const isMobile = matchMedia('(max-width: 850px)').matches;
+  const head = Math.floor(header.getBoundingClientRect().height);
+  const viewH = (window.visualViewport ? window.visualViewport.height : window.innerHeight);
+  document.querySelectorAll('main section[id]').forEach(section => {
+    const photo = section.querySelector('.photo');
+    if (!photo) return;
+    photo.style.height = ''; photo.style.aspectRatio = '';
+    if (!isMobile) return;
+    const offset = photo.getBoundingClientRect().top - section.getBoundingClientRect().top;
+    const natural = photo.getBoundingClientRect().height;
+    // 아이폰 사파리는 아래 도구 막대가 화면 위에 떠 있어 그만큼 더 뺀다
+    const bottomBar = /iPhone|iPod/.test(navigator.userAgent) ? 64 : 0;
+    const avail = Math.floor(viewH - head - offset - 24 - bottomBar);
+    if (natural > avail && avail >= 160) {
+      photo.style.height = avail + 'px';
+      photo.style.aspectRatio = 'auto';
+      const img = photo.querySelector('img');
+      if (img) { img.classList.add('js-fit'); if (section.id === 'wine') img.style.objectPosition = '50% 85%'; }
+    }
+  });
+};
+let fitTimer;
+const scheduleFit = () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => { setHead(); fitFirstPhotos(); }, 120); };
+window.addEventListener('load', scheduleFit);
+window.addEventListener('resize', scheduleFit, { passive: true });
+if (document.fonts) document.fonts.ready.then(scheduleFit);
