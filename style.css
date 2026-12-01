@@ -395,3 +395,6 @@ h2 .title-en { display: block; margin-bottom: .3em; font-family: var(--latin); f
 }
 /* v2.2 첫 화면 제목 축소: 1440px 기준 104px → 약 60px */
 .hero-copy h1.label { font-size: clamp(2rem, 4.2vw, 4.4rem); }
+/* v2.3 FAQ를 눌렀을 때 아래 푸터가 같은 화면에 보이지 않게, 푸터 로고 축소 */
+#faq { min-height: calc(100svh - var(--head)); box-sizing: border-box; }
+.footer-logo { max-width: min(420px, 70%); }
