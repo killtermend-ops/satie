@@ -335,3 +335,21 @@ html:not(:lang(en)) #wine .menu-line h4 { letter-spacing: -.01em; font-family: v
 .benefits li { padding: 14px 0; border-top: 1px solid var(--rule); line-height: 1.6; }
 .benefits li:last-child { border-bottom: 1px solid var(--rule); }
 @media (min-width: 851px) { #space .section-intro { align-items: end; } }
+
+/* v1.9 첫 화면 맞춤: 메뉴로 이동했을 때 라벨·제목·소개·첫 사진이 한 화면에 보이게 */
+:root { --section: clamp(56px, 6vw, 96px); --head: 76px; }
+[id] { scroll-margin-top: var(--head); }
+h2.editorial { font-size: clamp(30px, 3.1vw, 46px); line-height: 1.22; }
+.section-intro { margin-bottom: clamp(28px, 3vw, 48px); }
+.section-intro > div .eyebrow, .faq .eyebrow, .visit-copy .eyebrow, .story-copy .eyebrow { margin-bottom: 14px; }
+.faq { padding-top: var(--section); }
+@media (min-width: 851px) {
+  /* 사진이 화면 높이를 넘지 않게: 화면 높이 − 머리글 − 위아래 여백 */
+  .story, .visit { align-items: start; }
+  .story-photo, .visit-photo { aspect-ratio: auto; height: clamp(360px, calc(100svh - var(--head) - 2 * var(--section)), 720px); }
+  .space-photo:nth-child(1), .space-photo:nth-child(2) { aspect-ratio: auto; height: clamp(300px, calc(100svh - var(--head) - var(--section) - 230px), 560px); }
+}
+@media (min-width: 851px) {
+  /* 메뉴·와인 첫 사진도 첫 화면 안에 */
+  figure.menu-photo, .wine-photos .photo { aspect-ratio: auto; height: clamp(340px, calc(100svh - var(--head) - var(--section) - 240px), 620px); }
+}
