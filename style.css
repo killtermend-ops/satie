@@ -374,3 +374,5 @@ h3 { font-size: clamp(22px, 1.9vw, 30px); }
 @media (min-width: 851px) {
   #wine .wine-photos .photo { max-height: calc(100svh - var(--head) - var(--section) - 160px); min-height: 360px; }
 }
+/* MENU 제목 위 영문 한 줄 */
+h2 .title-en { display: block; margin-bottom: .3em; font-family: var(--latin); font-size: .62em; letter-spacing: .08em; text-transform: uppercase; }
