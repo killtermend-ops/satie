@@ -73,3 +73,33 @@ const scheduleFit = () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => 
 window.addEventListener('load', scheduleFit);
 window.addEventListener('resize', scheduleFit, { passive: true });
 if (document.fonts) document.fonts.ready.then(scheduleFit);
+
+// v3.4 모바일: 메뉴로 이동했을 때 섹션 첫 사진이 화면 아래(사파리 도구 막대 포함)에서 잘리지 않도록
+// 사진을 자르지 않고 원본 비율 그대로 크기만 줄인다.
+const shrinkFirstPhotos = () => {
+  const mobile = matchMedia('(max-width: 850px)').matches;
+  const head = Math.floor(header.getBoundingClientRect().height);
+  const viewH = window.innerHeight;
+  const bottomBar = /iPhone|iPod/.test(navigator.userAgent) ? 84 : 16;
+  document.querySelectorAll('main section[id]').forEach(section => {
+    const photo = section.querySelector('.photo');
+    if (!photo) return;
+    photo.style.removeProperty('width'); photo.style.removeProperty('height');
+    if (!mobile) return;
+    const img = photo.querySelector('img');
+    if (!img || !img.naturalWidth) return;
+    const offset = photo.getBoundingClientRect().top - section.getBoundingClientRect().top;
+    const avail = Math.floor(viewH - head - offset - bottomBar);
+    const h = photo.getBoundingClientRect().height;
+    if (h > avail && avail >= 160) {
+      const ratio = img.naturalWidth / img.naturalHeight;
+      photo.style.setProperty('height', avail + 'px', 'important');
+      photo.style.setProperty('width', Math.round(avail * ratio) + 'px', 'important');
+    }
+  });
+};
+let shrinkTimer;
+const scheduleShrink = () => { clearTimeout(shrinkTimer); shrinkTimer = setTimeout(() => { setHead(); shrinkFirstPhotos(); }, 150); };
+window.addEventListener('load', scheduleShrink);
+window.addEventListener('resize', scheduleShrink, { passive: true });
+document.querySelectorAll('main section[id] .photo img').forEach(i => i.addEventListener('load', scheduleShrink));
