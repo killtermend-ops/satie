@@ -17,6 +17,7 @@
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.75 var(--body); }
 :root:lang(en) body { font-family: var(--latin); }
 img { display: block; width: 100%; height: auto; }
+picture { display: contents; }
 figure, p, h1, h2, h3, h4, ul, ol, dl, dd { margin: 0; }
 a { color: inherit; text-decoration: none; }
 button { color: inherit; }
