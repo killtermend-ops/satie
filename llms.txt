@@ -5,6 +5,13 @@
 공식 사이트: https://satie.kr/
 English: https://satie.kr/en/ | 日本語: https://satie.kr/ja/ | 简体中文: https://satie.kr/zh-hans/ | 繁體中文: https://satie.kr/zh-hant/
 
+## 페이지
+
+- 메뉴와 가격: https://satie.kr/menu/
+- 커피와 원두: https://satie.kr/coffee/
+- 와인: https://satie.kr/wine/
+- 오시는 길: https://satie.kr/visit/
+
 ## 기본 정보
 
 - 상호: 사티 커피바 (SATIE COFFEE BAR, 네이버 표기 사티커피바)

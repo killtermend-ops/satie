@@ -474,3 +474,16 @@ h2 .title-en { display: block; margin-bottom: .3em; font-family: var(--latin); f
   #menu h2 .title-en::after { content: ", "; }
   #menu h2 { white-space: nowrap; }
 }
+
+/* 하위 페이지 전용. 커피 가격표는 단독 그룹이라 기존 12열 기본 배치를 따른다. */
+.sub .header { color: #000; background: var(--paper); }
+.sub .logo-black { visibility: visible; }
+.sub .logo-white { visibility: hidden; }
+.sub main { padding-top: var(--head); }
+.sub .breadcrumb { display: flex; gap: 10px; padding-top: 18px; }
+.sub .breadcrumb + .section { padding-top: calc(var(--section) / 2); }
+.sub h1.eyebrow:not(:lang(en)) { letter-spacing: .04em; }
+.sub .coffee { background: transparent; }
+.sub .faq { min-height: 0; }
+/* 영어 MENU 제목은 길어서 모바일에서 화면 밖으로 나가므로 줄바꿈 허용(모바일 영어만) */
+@media (max-width: 850px) { :root:lang(en) #menu h2 { white-space: normal; } }
